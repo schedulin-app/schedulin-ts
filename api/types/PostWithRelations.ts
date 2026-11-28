@@ -27,4 +27,6 @@ export interface PostWithRelations {
     thumbnail: Schedulin.PostMedia | null;
     tags: Schedulin.Tag[];
     parts: Schedulin.PostThreadPart[];
+    /** Non-fatal issues from publishing (e.g. a cover the platform rejected, a first comment that failed); empty when none. */
+    warnings: string[];
 }

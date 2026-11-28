@@ -14,6 +14,12 @@ export interface PostMedia {
     tags?: PostMedia.Tags.Item[] | undefined;
     createdAt: string;
     updatedAt: string;
+    /** This photo's own caption in this post (Facebook photos, Pinterest carousel slides, Reddit gallery images); null when none. */
+    caption?: (string | null) | undefined;
+    /** This video's own cover image in this post (set with `media[].thumbnail_url`): a library image with a ready-to-fetch `url`. null when none; the post-level `thumbnail` is then the first video's cover. */
+    thumbnail?: (PostMedia.Thumbnail | null) | undefined;
+    /** The frame used as this video's cover, in ms from the start (set with `media[].thumbnail_timestamp_ms`); null when none. */
+    thumbnailTimestampMs?: (number | null) | undefined;
 }
 
 export namespace PostMedia {
@@ -71,5 +77,11 @@ export namespace PostMedia {
             } as const;
             export type Platform = (typeof Platform)[keyof typeof Platform];
         }
+    }
+
+    export interface Thumbnail {
+        id: string;
+        url: string;
+        thumbnailUrl: string | null;
     }
 }
