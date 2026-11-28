@@ -25,6 +25,7 @@ export namespace ListPlatformsResponse {
                 Characters: "characters",
                 Graphemes: "graphemes",
                 CharactersEmojiBytes: "characters_emoji_bytes",
+                Bytes: "bytes",
             } as const;
             export type CaptionLengthUnit = (typeof CaptionLengthUnit)[keyof typeof CaptionLengthUnit];
 
