@@ -12,6 +12,8 @@ export interface UpdatePostsRequest {
     title?: string | null;
     scheduledAt?: string | null;
     media?: UpdatePostsRequest.Media.Item[];
+    /** Cover image for the post's first video (used when that video has no `media[].thumbnail_url`), as a library `{ id }` or an image URL (public URLs are imported). `null` removes it; leave it out to keep it. Honoured by YouTube (custom thumbnail) and Instagram (Reel cover). TikTok can't take a custom cover image through its API; use `media[].thumbnail_timestamp_ms` there. */
+    thumbnail?: UpdatePostsRequest.Thumbnail | null;
     platformConfiguration?: Record<string, unknown>;
     status?: UpdatePostsRequest.Status;
     tagIds?: string[];
@@ -34,6 +36,10 @@ export namespace UpdatePostsRequest {
             alt?: (string | null) | undefined;
             caption?: (string | null) | undefined;
             tags?: (Item.Tags.Item[] | null) | undefined;
+            /** Custom cover image for this video: a public image URL (imported into your media library) or a stored library image URL. Used by Instagram (Reel cover, `cover_url`) and YouTube (custom thumbnail); wins over the post-level `thumbnail`. TikTok can't take a cover image through its API, so the post publishes with a warning; use `thumbnail_timestamp_ms` there. `null` clears it; leaving it out on update keeps it. */
+            thumbnail_url?: (string | null) | undefined;
+            /** Which frame of this video to use as its cover, in milliseconds from the start. Used by TikTok (`video_cover_timestamp_ms`) and Instagram (`thumb_offset`, Reels and carousel videos; a cover image wins over it on a Reel). YouTube can't pick a frame through its API, so it's ignored there with a warning. `null` clears it; leaving it out on update keeps it. */
+            thumbnail_timestamp_ms?: (number | null) | undefined;
             /** Publish this file exactly as uploaded: no conversion, remux or re-encode before publishing. Use only for files you know the platform accepts (e.g. a web-ready H.264/AAC MP4 or a JPEG/PNG); an unsupported format will be rejected by the platform at publish. */
             skip_processing?: boolean | undefined;
             bucket?: string | undefined;
@@ -99,6 +105,86 @@ export namespace UpdatePostsRequest {
         }
     }
 
+    export interface Thumbnail {
+        id?: string | undefined;
+        url?: string | undefined;
+        name?: string | undefined;
+        mimeType?: string | undefined;
+        width?: (number | null) | undefined;
+        height?: (number | null) | undefined;
+        size?: (number | null) | undefined;
+        duration?: (number | null) | undefined;
+        alt?: (string | null) | undefined;
+        caption?: (string | null) | undefined;
+        tags?: (Thumbnail.Tags.Item[] | null) | undefined;
+        /** Custom cover image for this video: a public image URL (imported into your media library) or a stored library image URL. Used by Instagram (Reel cover, `cover_url`) and YouTube (custom thumbnail); wins over the post-level `thumbnail`. TikTok can't take a cover image through its API, so the post publishes with a warning; use `thumbnail_timestamp_ms` there. `null` clears it; leaving it out on update keeps it. */
+        thumbnail_url?: (string | null) | undefined;
+        /** Which frame of this video to use as its cover, in milliseconds from the start. Used by TikTok (`video_cover_timestamp_ms`) and Instagram (`thumb_offset`, Reels and carousel videos; a cover image wins over it on a Reel). YouTube can't pick a frame through its API, so it's ignored there with a warning. `null` clears it; leaving it out on update keeps it. */
+        thumbnail_timestamp_ms?: (number | null) | undefined;
+        /** Publish this file exactly as uploaded: no conversion, remux or re-encode before publishing. Use only for files you know the platform accepts (e.g. a web-ready H.264/AAC MP4 or a JPEG/PNG); an unsupported format will be rejected by the platform at publish. */
+        skip_processing?: boolean | undefined;
+        bucket?: string | undefined;
+        key?: string | undefined;
+    }
+
+    export namespace Thumbnail {
+        export type Tags = Tags.Item[];
+
+        export namespace Tags {
+            export interface Item {
+                id: string;
+                type: Item.Type;
+                platform: Item.Platform;
+                x?: number | undefined;
+                y?: number | undefined;
+            }
+
+            export namespace Item {
+                export const Type = {
+                    User: "user",
+                    Business: "business",
+                } as const;
+                export type Type = (typeof Type)[keyof typeof Type];
+                export const Platform = {
+                    Bluesky: "bluesky",
+                    Facebook: "facebook",
+                    GoogleBusinessProfile: "google_business_profile",
+                    Instagram: "instagram",
+                    Linkedin: "linkedin",
+                    Pinterest: "pinterest",
+                    Reddit: "reddit",
+                    Snapchat: "snapchat",
+                    Threads: "threads",
+                    Tiktok: "tiktok",
+                    TiktokBusiness: "tiktok_business",
+                    Twitter: "twitter",
+                    Youtube: "youtube",
+                    Mastodon: "mastodon",
+                    Telegram: "telegram",
+                    Devto: "devto",
+                    Hashnode: "hashnode",
+                    Medium: "medium",
+                    Wordpress: "wordpress",
+                    Lemmy: "lemmy",
+                    Nostr: "nostr",
+                    Discord: "discord",
+                    Dribbble: "dribbble",
+                    Farcaster: "farcaster",
+                    Kick: "kick",
+                    Listmonk: "listmonk",
+                    Mewe: "mewe",
+                    Moltbook: "moltbook",
+                    Skool: "skool",
+                    Slack: "slack",
+                    Twitch: "twitch",
+                    Vk: "vk",
+                    Whop: "whop",
+                } as const;
+                export type Platform = (typeof Platform)[keyof typeof Platform];
+            }
+        }
+    }
+
     export const Status = {
         Draft: "DRAFT",
         Scheduled: "SCHEDULED",
@@ -129,6 +215,10 @@ export namespace UpdatePostsRequest {
                     alt?: (string | null) | undefined;
                     caption?: (string | null) | undefined;
                     tags?: (Item.Tags.Item[] | null) | undefined;
+                    /** Custom cover image for this video: a public image URL (imported into your media library) or a stored library image URL. Used by Instagram (Reel cover, `cover_url`) and YouTube (custom thumbnail); wins over the post-level `thumbnail`. TikTok can't take a cover image through its API, so the post publishes with a warning; use `thumbnail_timestamp_ms` there. `null` clears it; leaving it out on update keeps it. */
+                    thumbnail_url?: (string | null) | undefined;
+                    /** Which frame of this video to use as its cover, in milliseconds from the start. Used by TikTok (`video_cover_timestamp_ms`) and Instagram (`thumb_offset`, Reels and carousel videos; a cover image wins over it on a Reel). YouTube can't pick a frame through its API, so it's ignored there with a warning. `null` clears it; leaving it out on update keeps it. */
+                    thumbnail_timestamp_ms?: (number | null) | undefined;
                     /** Publish this file exactly as uploaded: no conversion, remux or re-encode before publishing. Use only for files you know the platform accepts (e.g. a web-ready H.264/AAC MP4 or a JPEG/PNG); an unsupported format will be rejected by the platform at publish. */
                     skip_processing?: boolean | undefined;
                     bucket?: string | undefined;
