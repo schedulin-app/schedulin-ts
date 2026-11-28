@@ -24,7 +24,7 @@ export class PostsClient {
     }
 
     /**
-     * Search and filter posts with various criteria including status, date range, social accounts, and tags
+     * Search and filter posts with various criteria including status, date range, social accounts, and tags. Each `media[]` item carries its cover in this post: `thumbnail` ({ id, url, thumbnailUrl } or null) and `thumbnailTimestampMs` (or null). `warnings` lists non-fatal publish issues (e.g. a cover the platform rejected); empty when none.
      *
      * @param {Schedulin.ListPostsRequest} request
      * @param {PostsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -370,7 +370,7 @@ export class PostsClient {
     }
 
     /**
-     * Retrieve a single post by its ID with all relations
+     * Retrieve a single post by its ID with all relations. Each `media[]` item carries its cover in this post: `thumbnail` ({ id, url, thumbnailUrl } or null) and `thumbnailTimestampMs` (or null). `warnings` lists non-fatal publish issues (e.g. a cover the platform rejected); empty when none.
      *
      * @param {Schedulin.RetrievePostsRequest} request
      * @param {PostsClient.RequestOptions} requestOptions - Request-specific configuration.
