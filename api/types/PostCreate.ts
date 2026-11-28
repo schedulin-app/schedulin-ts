@@ -8,6 +8,7 @@ export interface PostCreate {
     media?: PostCreate.Media.Item[] | undefined;
     /** Cover image for the post's first video (an image URL or stored library image), used when that video has no `media[].thumbnail_url`. Honoured by YouTube (custom thumbnail) and Instagram (Reel cover). TikTok can't take a cover image through its API (the post publishes with a warning); use `media[].thumbnail_timestamp_ms` to pick a frame instead. */
     thumbnail?: PostCreate.Thumbnail | undefined;
+    /** Platform-specific settings (see GET /v0/platforms). The caption is the top-level `caption`: `platformConfiguration.caption` is rejected (400). */
     platformConfiguration?: Record<string, unknown> | undefined;
     tagIds?: string[] | undefined;
     action?: PostCreate.Action | undefined;
