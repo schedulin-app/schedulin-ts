@@ -32,6 +32,12 @@ export const OauthScope = {
      * View analytics data */
     AnalyticsRead: "analytics:read",
     /**
+     * View comments on your posts */
+    CommentsRead: "comments:read",
+    /**
+     * Reply to, like, hide, and delete comments */
+    CommentsWrite: "comments:write",
+    /**
      * View organization details */
     OrgRead: "org:read",
     /**

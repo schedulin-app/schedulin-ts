@@ -2,6 +2,7 @@
 
 import { AiClient } from "./api/resources/ai/client/Client.js";
 import { AnalyticsClient } from "./api/resources/analytics/client/Client.js";
+import { CommentsClient } from "./api/resources/comments/client/Client.js";
 import { IdeasClient } from "./api/resources/ideas/client/Client.js";
 import { MediaClient } from "./api/resources/media/client/Client.js";
 import { PlatformsClient } from "./api/resources/platforms/client/Client.js";
@@ -38,6 +39,7 @@ export class SchedulinClient {
     protected _ideas: IdeasClient | undefined;
     protected _workspace: WorkspaceClient | undefined;
     protected _analytics: AnalyticsClient | undefined;
+    protected _comments: CommentsClient | undefined;
 
     constructor(options: SchedulinClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
@@ -93,6 +95,10 @@ export class SchedulinClient {
 
     public get analytics(): AnalyticsClient {
         return (this._analytics ??= new AnalyticsClient(this._options));
+    }
+
+    public get comments(): CommentsClient {
+        return (this._comments ??= new CommentsClient(this._options));
     }
 
     /**
