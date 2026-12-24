@@ -34,7 +34,7 @@ export namespace RetrieveWorkspaceResponse {
 
     export namespace Limits {
         export interface Channels {
-            /** Connected channels counting toward the limit */
+            /** Connected channels counting toward the limit, across every workspace on the same subscription */
             used: number;
             /** Channel limit of the plan; null means unlimited or no plan */
             limit: number | null;
